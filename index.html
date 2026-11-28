@@ -70,7 +70,7 @@ h2{font-size:22px;margin:18px 4px 10px}
 <script>
 let D, L, M = '';
 
-const SALT = '949b5f426cefde30c4c121f396883839', ITER = 250000;
+const SALT = 'fd01356a9e2ca5accd7b673a7483dbf4', ITER = 250000;
 let KEY = null, FILES = null; const cache = new Map(), pend = new Map();
 const hex = h => new Uint8Array(h.match(/../g).map(x => parseInt(x, 16)));
 async function derive(pw){
