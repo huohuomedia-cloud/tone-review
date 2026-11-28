@@ -100,7 +100,7 @@ async function login(pw, quiet){
   const msg = document.getElementById('lmsg'); msg.textContent = quiet ? '' : '正在打开…';
   try {
     const k = await derive(pw);
-    const m = JSON.parse(new TextDecoder().decode(await decAt('manifest.bin', k)));
+    const m = JSON.parse(new TextDecoder().decode(await decAt('manifest.bin?v=' + SALT, k)));
     if (m.ok !== 'tone') throw 0;
     KEY = k; FILES = m.files; D = m.data; L = D.looks;
     try { localStorage.setItem('tone_pw', pw); } catch(e){}
